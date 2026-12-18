@@ -1,0 +1,8 @@
+Django==5.2.8
+djangorestframework==3.16.1
+gunicorn
+whitenoise
+deepface==0.0.100
+opencv-python-headless
+numpy<2
+tf-keras
