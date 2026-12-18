@@ -1,6 +1,10 @@
 from django.urls import path
-from .views import FaceAnalysisView
+from .views import face_stress_analysis
 
 urlpatterns = [
-    path("face-analysis/", FaceAnalysisView.as_view(), name="face-analysis"),
+    path(
+        "face-analysis/",
+        face_stress_analysis,
+        name="face-analysis"
+    ),
 ]
