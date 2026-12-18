@@ -3,6 +3,6 @@ djangorestframework==3.16.1
 gunicorn
 whitenoise
 deepface==0.0.100
-opencv-python-headless
-numpy<2
+opencv-python-headless==4.11.0.86
+numpy==1.26.4
 tf-keras
