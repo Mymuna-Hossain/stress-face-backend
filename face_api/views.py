@@ -62,7 +62,10 @@ def face_stress_analysis(request):
 
             image = cv2.resize(
                 image,
-                (int(width * scale), int(height * scale)),
+                (
+                    int(width * scale),
+                    int(height * scale)
+                ),
                 interpolation=cv2.INTER_AREA
             )
 
@@ -118,11 +121,15 @@ def face_stress_analysis(request):
             )
         })
 
-    except Exception:
+    except Exception as e:
         logger.exception("FACE ANALYSIS FAILED")
 
         return Response(
-            {"error": "Face analysis failed. Check server logs."},
+            {
+                "error": "Face analysis failed",
+                "details": str(e),
+                "error_type": type(e).__name__
+            },
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
 
